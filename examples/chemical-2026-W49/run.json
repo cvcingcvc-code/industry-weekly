@@ -1,0 +1,112 @@
+{
+  "client": "demo-chemical",
+  "client_name": "山东鲁泰化工（虚构演示）",
+  "week": "2026年第49周",
+  "generated_at": "2026-12-12T21:35:15",
+  "mode": "rule",
+  "mode_note": "规则模式：未调用任何大模型，摘要与判断由关键词与原文句提取生成",
+  "counts": {
+    "collected": 52,
+    "deduped": 50,
+    "dedup_removed": 2,
+    "dropped_low_score": 35,
+    "kept": 15,
+    "untrusted_date": 7
+  },
+  "requests_made": 6,
+  "source_health": {
+    "ok": 6,
+    "empty": 1,
+    "failed": 0,
+    "disabled": 0,
+    "robots_blocked": 1
+  },
+  "source_stats": [
+    {
+      "id": "ndrc-news",
+      "name": "国家发改委 · 新闻发布",
+      "kind": "html",
+      "count": 7,
+      "status": "ok"
+    },
+    {
+      "id": "stats-gov-cn",
+      "name": "国家统计局 · 最新发布",
+      "kind": "html",
+      "count": 3,
+      "status": "ok"
+    },
+    {
+      "id": "ftchinese",
+      "name": "FT 中文网 · 每日新闻",
+      "kind": "rss",
+      "count": 0,
+      "status": "ok-empty"
+    },
+    {
+      "id": "chinanews-finance",
+      "name": "中新网 · 财经",
+      "kind": "rss",
+      "count": 12,
+      "status": "ok"
+    },
+    {
+      "id": "smm-metal",
+      "name": "上海有色网 SMM · 行情资讯",
+      "kind": "html",
+      "count": 10,
+      "status": "ok"
+    },
+    {
+      "id": "chem-chemall",
+      "name": "中国化工网 ChemAll · 资讯",
+      "kind": "html",
+      "count": 10,
+      "status": "ok"
+    },
+    {
+      "id": "chem-oilchem",
+      "name": "隆众资讯 OilChem · 化工",
+      "kind": "html",
+      "count": 10,
+      "status": "ok"
+    }
+  ],
+  "llm": {
+    "enabled": false,
+    "model": "(未启用)",
+    "calls": 0,
+    "failures": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_note": "未启用 LLM，token 消耗与费用为 0"
+  },
+  "items": 15,
+  "cost_cny": 0.0,
+  "tokens": 0,
+  "duration_sec": 123.1,
+  "qa": {
+    "sampled": 5,
+    "passed": 4,
+    "rate": 0.8
+  },
+  "files": {
+    "markdown": "E:\\dev\\industry-weekly\\reports\\2026-12-06\\demo-chemical\\weekly-demo-chemical-20261206.md",
+    "html": "E:\\dev\\industry-weekly\\reports\\2026-12-06\\demo-chemical\\weekly-demo-chemical-20261206.html",
+    "pdf": "E:\\dev\\industry-weekly\\reports\\2026-12-06\\demo-chemical\\weekly-demo-chemical-20261206.pdf",
+    "pdf_error": "",
+    "social": "E:\\dev\\industry-weekly\\reports\\2026-12-06\\demo-chemical\\weekly-demo-chemical-20261206-social.md"
+  },
+  "score_notes": [
+    "未配置 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL，使用规则模式"
+  ],
+  "environment": {
+    "python": "3.13.14",
+    "env_flags": {
+      "llm_configured": false,
+      "llm_model": "",
+      "min_domain_delay": "3"
+    },
+    "note": "本样例已脱敏：移除本机路径、venv 位置、磁盘信息"
+  }
+}

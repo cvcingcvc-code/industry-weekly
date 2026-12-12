@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行业周报自动化 · 每周一封，可核验的行业情报</title>
+<meta name="description" content="面向 B2B 中小企业的行业舆情与竞品周报自动生成系统。每条结论可点开原文核对，区分事实、推测与建议。">
+<style>
+  :root{
+    --ink:#12181f; --ink-2:#3c4a5a; --ink-3:#6b7c8f;
+    --bg:#ffffff; --bg-2:#f6f8fa; --line:#e3e8ee;
+    --brand:#0b5fff; --brand-ink:#0847c4; --accent:#ff6b35;
+    --ok:#0f9d58; --warn:#d97706;
+    --r:10px; --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    letter-spacing:.01em;
+  }
+  a{color:var(--brand); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em;
+    background:var(--bg-2); padding:.15em .4em; border-radius:4px; border:1px solid var(--line)}
+
+  /* header */
+  header{border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px); z-index:10}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+  .logo{display:flex; align-items:center; gap:10px; font-weight:650; font-size:15px}
+  .logo-mark{width:26px;height:26px;border-radius:7px;background:var(--brand);color:#fff;
+    display:grid;place-items:center;font-size:14px;font-weight:700}
+  .nav-links{display:flex; gap:22px; font-size:14px; color:var(--ink-2)}
+  @media(max-width:720px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{padding:76px 0 64px; text-align:center}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-2);
+    background:var(--bg-2); border:1px solid var(--line); padding:5px 13px; border-radius:999px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  h1{font-size:42px; line-height:1.24; margin:22px 0 0; font-weight:700; letter-spacing:-.02em}
+  h1 em{font-style:normal; color:var(--brand)}
+  .lede{font-size:18px; color:var(--ink-2); max-width:640px; margin:20px auto 0}
+  .cta{display:flex; gap:12px; justify-content:center; margin-top:34px; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border-radius:var(--r);
+    font-size:15px; font-weight:600; border:1px solid transparent; transition:.16s}
+  .btn-primary{background:var(--brand); color:#fff}
+  .btn-primary:hover{background:var(--brand-ink); text-decoration:none}
+  .btn-ghost{border-color:var(--line); color:var(--ink); background:#fff}
+  .btn-ghost:hover{border-color:var(--ink-3); text-decoration:none}
+
+  /* sections */
+  section{padding:64px 0; border-top:1px solid var(--line)}
+  .sec-head{max-width:680px; margin-bottom:40px}
+  .sec-kicker{font-size:13px; font-weight:600; color:var(--brand); letter-spacing:.06em; text-transform:uppercase}
+  h2{font-size:28px; margin:10px 0 0; font-weight:680; letter-spacing:-.01em}
+  .sec-head p{color:var(--ink-2); margin:12px 0 0}
+
+  /* problem/solution grid */
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--bg-2); border:1px solid var(--line); border-radius:var(--r); padding:26px}
+  .card h3{margin:0 0 14px; font-size:15px; font-weight:650; display:flex; align-items:center; gap:9px}
+  .tag{font-size:11px; padding:2px 8px; border-radius:999px; font-weight:600}
+  .tag-bad{background:#fdecec; color:#b42318}
+  .tag-good{background:#e7f6ed; color:#0a7d43}
+  .card ul{margin:0; padding-left:20px; color:var(--ink-2); font-size:14.5px}
+  .card li{margin:9px 0}
+
+  /* features */
+  .feats{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  @media(max-width:900px){.feats{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.feats{grid-template-columns:1fr}}
+  .feat{border:1px solid var(--line); border-radius:var(--r); padding:22px; transition:.16s}
+  .feat:hover{border-color:var(--ink-3); transform:translateY(-2px)}
+  .feat-ico{width:34px;height:34px;border-radius:8px;background:#eef3ff;color:var(--brand);
+    display:grid;place-items:center;font-size:16px;font-weight:700; margin-bottom:14px}
+  .feat h4{margin:0 0 8px; font-size:15px; font-weight:650}
+  .feat p{margin:0; font-size:14px; color:var(--ink-2)}
+
+  /* report structure */
+  .sections-list{display:grid; grid-template-columns:repeat(3,1fr); gap:10px 24px; counter-reset:s}
+  @media(max-width:760px){.sections-list{grid-template-columns:1fr}}
+  .sections-list li{list-style:none; counter-increment:s; font-size:14.5px; color:var(--ink-2);
+    padding-left:30px; position:relative; margin:0}
+  .sections-list li::before{content:counter(s); position:absolute; left:0; top:1px;
+    width:20px;height:20px;border-radius:5px;background:var(--bg-2);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink-3)}
+
+  /* assertion demo */
+  .assert{border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+  .assert-row{display:grid; grid-template-columns:78px 1fr; border-bottom:1px solid var(--line)}
+  .assert-row:last-child{border-bottom:none}
+  .assert-k{padding:14px 16px; font-size:12.5px; font-weight:650; background:var(--bg-2);
+    display:flex; align-items:flex-start}
+  .assert-v{padding:14px 18px; font-size:14.5px; color:var(--ink-2)}
+  .k-fact{color:var(--ok)} .k-inf{color:var(--warn)} .k-rec{color:var(--brand)}
+
+  /* pricing */
+  .prices{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  @media(max-width:900px){.prices{grid-template-columns:1fr}}
+  .price{border:1px solid var(--line); border-radius:var(--r); padding:26px; position:relative}
+  .price.hot{border-color:var(--brand); box-shadow:0 0 0 3px #eef3ff}
+  .price .badge{position:absolute; top:-11px; left:26px; background:var(--brand); color:#fff;
+    font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:999px}
+  .price h4{margin:0; font-size:15px; font-weight:650}
+  .amt{font-size:28px; font-weight:700; margin:12px 0 4px; letter-spacing:-.02em}
+  .amt span{font-size:13px; font-weight:500; color:var(--ink-3)}
+  .price ul{padding-left:20px; color:var(--ink-2); font-size:14px; margin:16px 0 0}
+  .price li{margin:7px 0}
+
+  /* code block */
+  pre{background:#12181f; color:#e6edf3; padding:20px 22px; border-radius:var(--r);
+    overflow-x:auto; font-size:13.5px; line-height:1.75; margin:0}
+  pre .c{color:#7d8590}
+  pre .k{color:#ffa657}
+  pre .s{color:#a5d6ff}
+
+  /* honesty */
+  .honest{background:var(--bg-2); border:1px solid var(--line); border-left:3px solid var(--warn);
+    border-radius:var(--r); padding:22px 26px}
+  .honest h4{margin:0 0 12px; font-size:15px; font-weight:650}
+  .honest ul{margin:0; padding-left:20px; color:var(--ink-2); font-size:14.5px}
+  .honest li{margin:8px 0}
+
+  /* footer */
+  footer{border-top:1px solid var(--line); padding:40px 0; color:var(--ink-3); font-size:13.5px}
+  .foot{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .foot-links{display:flex; gap:20px; flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><div class="logo-mark">周</div>行业周报自动化</div>
+    <nav class="nav-links">
+      <a href="#how">怎么做的</a>
+      <a href="#report">报告长什么样</a>
+      <a href="#pricing">价格</a>
+      <a href="#start">开始使用</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap hero">
+  <div class="eyebrow"><span class="dot"></span>开源工具 · MIT 许可 · 可自部署</div>
+  <h1>每周一封，<em>每条都能点开核对</em>的行业情报</h1>
+  <p class="lede">
+    自动采集公开信息，按你的行业过滤、打分、成稿。
+    判断分成「事实 / 推测 / 建议」三类，不让推测冒充结论。
+  </p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#start">查看部署方式 →</a>
+    <a class="btn btn-ghost" href="#report">先看一份样例</a>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Problem</div>
+      <h2>中小企业做行业情报的真实困境</h2>
+      <p>不是不想做，是三个坑绕不过去。</p>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <h3><span class="tag tag-bad">现状</span>常见的三种做法</h3>
+        <ul>
+          <li><strong>人工刷公众号和行业站</strong> —— 漏信息、耗时、走了人就断档</li>
+          <li><strong>买行业数据库</strong> —— 贵，而且数据不针对你自己业务判断</li>
+          <li><strong>直接问通用 AI</strong> —— 会编数字，无法核验，不敢对外发</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag tag-good">方案</span>这套系统怎么解决</h3>
+        <ul>
+          <li><strong>只采公开信息</strong> —— 公开网页 + 公开 RSS，守 robots.txt，每域名间隔 ≥3 秒</li>
+          <li><strong>每条带原文链接</strong> —— 正文只写摘要，判断必须可回溯</li>
+          <li><strong>三种断言分开写</strong> —— 事实 / 推测 / 建议分列，不混排</li>
+          <li><strong>没日期就当没日期</strong> —— 标注「推定近期」，不把旧闻当本周</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Capability</div>
+      <h2>核心能力</h2>
+      <p>不是通用爬虫套壳，关键差异都在细节里。</p>
+    </div>
+    <div class="feats">
+      <div class="feat">
+        <div class="feat-ico">锚</div>
+        <h4>行业锚点校验</h4>
+        <p>「价格」「出口」「开工率」这类通用商业词不算行业证据，避免钢铁新闻混进化工报告。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">日</div>
+        <h4>日期三态</h4>
+        <p>精确 / 推定 / 未知三级区分。拿不到发布日期就明确标注，不用今天的时间冒充。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">三</div>
+        <h4>三段式断言</h4>
+        <p>事实、推测、建议强制分离。结论必须带依据，可以被追问。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">验</div>
+        <h4>抽样核实</h4>
+        <p>生成后回抓原文，比对数字与文本重合度，输出 QA 报告标明哪些需人工复核。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">牌</div>
+        <h4>品牌定制</h4>
+        <p>公司名、Logo、主色、联系方式、页脚全可配。交付给客户的是你的品牌。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">账</div>
+        <h4>成本记账</h4>
+        <p>每期记录采集数、请求数、token 与金额。没用大模型就明确标 ¥0，不虚构节省。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Output</div>
+      <h2>报告长什么样</h2>
+      <p>固定 9 段，结构稳定到可以直接放进周会材料。</p>
+    </div>
+
+    <ol class="sections-list">
+      <li>本周行业核心动态</li>
+      <li>原材料及成本变化</li>
+      <li>政策与市场变化</li>
+      <li>潜在商业机会</li>
+      <li>风险预警</li>
+      <li>对客户业务的具体影响</li>
+      <li>下周值得关注的事项</li>
+      <li>整体趋势判断</li>
+      <li>原始信息来源与核验状态</li>
+    </ol>
+
+    <div style="margin-top:36px">
+      <div class="sec-head" style="margin-bottom:18px">
+        <h2 style="font-size:18px">每条判断都这样拆开写</h2>
+        <p style="font-size:14.5px">下面是一则示例（虚构演示客户）。</p>
+      </div>
+      <div class="assert">
+        <div class="assert-row">
+          <div class="assert-k k-fact">事实</div>
+          <div class="assert-v">某品种 12 月 11 日报价环比上调 3.2%，原文表格可见。</div>
+        </div>
+        <div class="assert-row">
+          <div class="assert-k k-inf">推测</div>
+          <div class="assert-v">若上游成本持续，下月同品类报价可能仍有上行压力（推测，非原文结论）。</div>
+        </div>
+        <div class="assert-row">
+          <div class="assert-k k-rec">建议</div>
+          <div class="assert-v">建议在下次采购谈判前核实现货库存，预留 1 周备货缓冲。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Honesty</div>
+      <h2>我们主动说明不做什么</h2>
+      <p>工具的价值有一半在于边界清晰。</p>
+    </div>
+    <div class="honest">
+      <h4>明确不做的事</h4>
+      <ul>
+        <li><strong>不绕过</strong>登录、付费墙、验证码、反爬机制</li>
+        <li><strong>不采集</strong>个人隐私信息</li>
+        <li><strong>不整段转载</strong>原文，只发摘要 + 链接</li>
+        <li><strong>不把规则模式包装成</strong>「大模型深度分析」——无 LLM 时报告会自己声明</li>
+        <li><strong>不为凑数量下调</strong>行业阈值。某周只有 0 条，就是这周没有</li>
+        <li><strong>不保证覆盖所有行业</strong>。纺织行业当前公开垂直源全部不可达，就如实报 0 条</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Pricing</div>
+      <h2>三条路径：自用、定制、私有部署</h2>
+      <p>开源工具可自用。以下是代运营与定制服务的参考价。</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <h4>基础版</h4>
+        <div class="amt">¥800–1,500<span> / 月</span></div>
+        <ul>
+          <li>单行业周报</li>
+          <li>标准模板</li>
+          <li>邮件交付</li>
+          <li>含 QA 核实报告</li>
+        </ul>
+      </div>
+      <div class="price hot">
+        <div class="badge">主力档位</div>
+        <h4>专业版</h4>
+        <div class="amt">¥2,500–4,000<span> / 月</span></div>
+        <ul>
+          <li>基础版全部</li>
+          <li>竞品专项追踪</li>
+          <li>品牌定制（Logo / 配色 / 联系方式）</li>
+          <li>行业锚点按业务定制</li>
+        </ul>
+      </div>
+      <div class="price">
+        <h4>深度版</h4>
+        <div class="amt">¥6,000–10,000<span> / 月</span></div>
+        <ul>
+          <li>专业版全部</li>
+          <li>LLM 深度分析</li>
+          <li>季度复盘</li>
+          <li>电话解读</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:24px; font-size:14px; color:var(--ink-3)">
+      私有部署 ¥30,000–80,000 / 年（内网部署 + 自有数据源接入 + 年度版本升级）。
+    </p>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">Quick Start</div>
+      <h2>三步跑起来</h2>
+      <p>不需要 GPU，不在本地跑大模型。LLM 走任意 OpenAI 兼容接口。</p>
+    </div>
+    <pre><span class="c"># 1) 安装：创建 venv、装依赖、生成 .env</span>
+<span class="k">.\install.ps1</span>              <span class="c"># Windows</span>
+<span class="c">./install.sh</span>               <span class="c"># Linux / macOS</span>
+
+<span class="c"># 2) 检查环境</span>
+<span class="k">.\run.ps1 doctor</span>
+
+<span class="c"># 3) 跑一个客户</span>
+<span class="k">.\run.ps1 run --client demo-chemical</span>
+
+<span class="c"># 跑全部客户（串行，单个失败不中断）</span>
+<span class="k">.\run.ps1 run --client all</span>
+
+<span class="c"># 只看采集和打分，不出产物</span>
+<span class="k">.\run.ps1 run --client demo-chemical --dry-run</span></pre>
+
+    <p style="margin-top:22px; font-size:14.5px; color:var(--ink-2)">
+      配置指南见 <a href="../docs/CLIENT_GUIDE.md">docs/CLIENT_GUIDE.md</a>，
+      数据源接入见 <a href="../docs/SOURCES.md">docs/SOURCES.md</a>。
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div style="font-weight:600; color:var(--ink-2); margin-bottom:6px">行业周报自动化</div>
+      所有演示客户均为虚构，不对应任何真实企业。报告内容来自公开渠道，仅供内部参考。
+    </div>
+    <div class="foot-links">
+      <a href="../README.md">README</a>
+      <a href="../docs/ARCHITECTURE.md">架构</a>
+      <a href="../docs/KNOWN_ISSUES.md">已知问题</a>
+      <a href="../LICENSE">MIT 许可</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
