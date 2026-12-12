@@ -1,0 +1,116 @@
+# ============================================================
+# 演示客户：文旅行业（虚构）
+# 行业：文化旅游 / 景区运营
+# ============================================================
+
+name: 杭州溪山文旅（虚构演示）
+industry: 文化旅游 / 景区运营
+report_title: 溪山文旅 · 文旅行业周度情报
+
+summary: >
+  杭州的区域文旅集团，运营两个 4A 景区与三个精品民宿，收入以门票、住宿、
+  餐饮与研学为主，客群以长三角自驾与亲子家庭为主。
+  痛点：客流季节性、免票政策冲击、OTA 佣金、淡季现金流、
+  研学与团建需求变化、同质化竞争。
+
+keywords:
+  # 业态
+  - 文旅
+  - 旅游
+  - 景区
+  - 民宿
+  - 酒店
+  - 度假
+  - 研学
+  - 团建
+  - 乡村旅游
+  - 露营
+  - 演艺
+  - 夜游
+  - 文博
+  - 博物馆
+  # 经营指标
+  - 客流
+  - 接待人次
+  - 旅游收入
+  - 门票
+  - 免票
+  - 入住率
+  - RevPAR
+  - 客单价
+  - OTA
+  - 携程
+  - 美团
+  - 佣金
+  # 政策与趋势
+  - 文旅局
+  - 促消费
+  - 消费券
+  - 假期
+  - 黄金周
+  - 出入境游
+  - 免签
+  - 银发旅游
+
+industry_anchors:
+  - 文旅
+  - 景区
+  - 民宿
+  - 旅游
+  - 研学
+  - 度假
+  - 客流
+  - 接待人次
+  - 乡村旅游
+  - 博物馆
+
+exclude_keywords:
+  - 娱乐
+  - 明星
+  - 综艺
+  - 体育
+  - 彩票
+  - 纺织
+  - 五金
+  - 半导体
+
+competitors:
+  - name: 宋城演艺
+    url: ""
+    note: "主题公园与演艺"
+  - name: 中青旅
+    url: ""
+    note: "景区与旅行服务"
+  - name: 天目湖
+    url: ""
+    note: "区域景区运营"
+
+regions:
+  - 中国
+  - 长三角
+
+language: zh
+score_threshold: 3
+
+source_overrides:
+  smm-metal: false
+  mysteel: false
+  cifnews-ccee: false
+  solidot: false
+  tourism-pinchain: true
+  tourism-traveldaily: true
+
+source_whitelist:
+  - tourism-pinchain
+  - tourism-traveldaily
+  - chinanews-finance
+  - kr36
+  - ftchinese
+  - ndrc-news
+  - stats-gov-cn
+
+# 景区运营的收入来自客流、门票、住宿与研学，与外贸进出口数据无关。
+# 曾误设为 true，导致「广东前11个月外贸进出口10.81万亿」这类海关数据
+# 被收进文旅报告（同一篇还出现在纺织报告里，属跨行业污染）。
+# 文旅需要的是「促消费/消费券/假期安排/出入境游」这类政策，不是外贸宏观数据。
+accept_generic_macro: false

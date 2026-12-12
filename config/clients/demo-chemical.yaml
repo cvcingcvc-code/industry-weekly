@@ -1,0 +1,127 @@
+# ============================================================
+# 演示客户：化工与原材料（虚构）
+# 行业：基础化工 / 原材料
+# ============================================================
+
+name: 山东鲁泰化工（虚构演示）
+industry: 基础化工 / 原材料
+report_title: 鲁泰化工 · 化工与原材料周度情报
+
+summary: >
+  山东的基础化工企业，主营聚氨酯原料（MDI/TDI）、增塑剂与精细化工中间体，
+  下游客户覆盖家具、汽车、鞋材与建材，出口占比约 30%。
+  痛点：原油与煤炭价格传导、环保限产、装置检修、
+  出口反倾销、下游需求疲软、危化品运输成本。
+
+keywords:
+  # 产品
+  - 化工
+  - 基础化工
+  - MDI
+  - TDI
+  - 聚氨酯
+  - 增塑剂
+  - 精细化工
+  - 中间体
+  - 树脂
+  - 涂料
+  - 纯碱
+  - 烧碱
+  - 乙烯
+  - 丙烯
+  # 原料与价格
+  - 原油
+  - 煤炭
+  - 甲醇
+  - 苯
+  - 甲苯
+  - 价格
+  - 涨价
+  - 跌价
+  - 价差
+  - 毛利
+  # 供给与政策
+  - 装置检修
+  - 开工率
+  - 限产
+  - 环保
+  - 安全生产
+  - 危化品
+  - 出口
+  - 反倾销
+  - 关税
+
+industry_anchors:
+  - 化工
+  - MDI
+  - TDI
+  - 聚氨酯
+  - 增塑剂
+  - 树脂
+  - 纯碱
+  - 烧碱
+  - 液碱
+  - 甲醇
+  - 精细化工
+  - 中间体
+  - 磷酸
+  - 黄磷
+  - 苯酐
+  - 丙烯腈
+  - 环己酮
+  - 合成橡胶
+  - 尿素
+  - 复合肥
+  - 苯乙烯
+  - 乙二醇
+  - 塑料
+  - 炼化
+  - 石化
+  - 化工园区
+  - 石油天然气
+
+exclude_keywords:
+  - 娱乐
+  - 明星
+  - 综艺
+  - 体育
+  - 彩票
+  - 纺织
+  - 半导体
+
+competitors:
+  - name: 万华化学
+    url: ""
+    note: "MDI 全球龙头"
+  - name: 华鲁恒升
+    url: ""
+    note: "煤化工一体化"
+  - name: 扬农化工
+    url: ""
+    note: "精细化工与农药"
+
+regions:
+  - 中国
+  - 欧盟
+  - 东南亚
+
+language: zh
+score_threshold: 3
+
+source_overrides:
+  cifnews-ccee: false
+  # 化工高度依赖原材料价格源
+  smm-metal: true
+  mysteel: false
+  chem-100ppi: false
+  chem-chemall: true
+  chem-oilchem: true
+
+source_whitelist:
+  - chem-chemall
+  - chem-oilchem
+  - smm-metal
+  - ndrc-news
+  - stats-gov-cn
+  - chinanews-finance
+  - ftchinese

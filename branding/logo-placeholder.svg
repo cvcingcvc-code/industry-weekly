@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" width="220" height="44" role="img" aria-label="Demo Intelligence Studio">
+  <rect x="0" y="0" width="44" height="44" rx="10" fill="#0B5FFF"/>
+  <path d="M12 30 L22 12 L32 30 Z" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="22" cy="25" r="2.6" fill="#FF6B35"/>
+  <text x="54" y="20" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#111827">示例情报工作室</text>
+  <text x="54" y="34" font-family="'Segoe UI',sans-serif" font-size="9.5" letter-spacing="1.6" fill="#6B7280">INDUSTRY WEEKLY</text>
+</svg>

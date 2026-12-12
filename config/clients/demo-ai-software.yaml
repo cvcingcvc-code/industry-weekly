@@ -1,0 +1,123 @@
+# ============================================================
+# 演示客户：人工智能与软件（虚构）
+# 行业：人工智能 / 企业软件
+# ============================================================
+
+name: 智谱未来科技（虚构演示）
+industry: 人工智能 / 企业软件
+report_title: 智谱未来 · AI 与软件行业周度情报
+
+summary: >
+  北京的企业级 AI 应用公司，为大中型企业提供基于大模型的智能客服与知识库产品，
+  收入以 SaaS 年费与项目制交付为主，客户集中在金融、制造、零售。
+  痛点：模型价格战压缩毛利、算力成本、监管合规（生成式 AI 备案）、
+  大厂自研替代、客户预算收缩、开源模型冲击。
+
+keywords:
+  # 技术与产品
+  - 大模型
+  - 大语言模型
+  - LLM
+  - 生成式AI
+  - AIGC
+  - 智能体
+  - Agent
+  - RAG
+  - 微调
+  - 推理
+  - 算力
+  - GPU
+  - 训练
+  - 开源模型
+  - 多模态
+  - AI应用
+  - SaaS
+  - 企业软件
+  - 云计算
+  # 商业与政策
+  - 模型价格
+  - API价格
+  - 融资
+  - 独角兽
+  - 备案
+  - 生成式人工智能管理办法
+  - 数据安全
+  - 信创
+  - 国产替代
+  - 订阅收入
+  - 客单价
+
+industry_anchors:
+  - 大模型
+  - 生成式AI
+  - AIGC
+  - 人工智能
+  - 智能体
+  - LLM
+  - AI应用
+  - 企业软件
+  - SaaS
+  - 算力
+  # 模型与算法层
+  - 开源模型
+  - 模型训练
+  - 微调
+  - 推理
+  - 多模态
+  - Agent
+  - 提示词
+  # 基础设施层
+  - GPU
+  - 智算
+  - 数据中心
+  - 向量数据库
+  # 产品与技术形态
+  - Copilot
+  - API
+  - 云原生
+  - 低代码
+  - PaaS
+  - 中间件
+
+exclude_keywords:
+  - 娱乐
+  - 明星
+  - 综艺
+  - 体育
+  - 彩票
+  - 纺织
+  - 五金
+
+competitors:
+  - name: 智谱AI
+    url: ""
+    note: "通用大模型厂商"
+  - name: 月之暗面
+    url: ""
+    note: "Kimi 大模型"
+  - name: 第四范式
+    url: ""
+    note: "企业级 AI 平台"
+
+regions:
+  - 中国
+  - 美国
+
+language: zh
+score_threshold: 3
+
+source_overrides:
+  smm-metal: false
+  mysteel: false
+  cifnews-ccee: false
+  ithome: true
+  solidot: true
+  chinanews-it: true
+
+source_whitelist:
+  - kr36
+  - solidot
+  - ithome
+  - chinanews-it
+  - chinanews-finance
+  - ftchinese

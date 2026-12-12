@@ -1,0 +1,127 @@
+# ============================================================
+# 演示客户：电子制造（虚构）
+# 行业：电子制造 / 半导体供应链
+# ============================================================
+
+name: 深圳市联芯电子（虚构演示）
+industry: 电子制造 / 半导体供应链
+report_title: 联芯电子 · 电子制造周度情报
+
+summary: >
+  深圳的电子制造服务商（EMS），为消费电子与工业设备客户提供 PCBA 代工，
+  采购以存储芯片、MCU、被动元件为主，约 40% 元件依赖进口。
+  痛点：芯片价格周期、交期波动、出口管制清单、消费电子需求疲软、代工价格战。
+
+keywords:
+  # 产品与技术
+  - 半导体
+  - 芯片
+  - 存储芯片
+  - DRAM
+  - NAND
+  - MCU
+  - 晶圆
+  - 封测
+  - PCBA
+  - 电子元器件
+  - 被动元件
+  - 电容
+  - 电阻
+  - PCB
+  - 消费电子
+  - 电子制造
+  - EMS
+  # 供应链与政策
+  - 出口管制
+  - 实体清单
+  - 芯片法案
+  - 国产替代
+  - 交期
+  - 库存
+  - 涨价
+  - 缺货
+  - 产能利用率
+  # 需求
+  - 手机出货
+  - PC出货
+  - 服务器
+  - AI服务器
+  - 汽车电子
+
+industry_anchors:
+  - 半导体
+  - 芯片
+  - 电子元器件
+  - PCBA
+  - 晶圆
+  - 封测
+  - 电子制造
+  - 存储芯片
+  - PCB
+  # 封装与制程（与「封测」同义但媒体更常用「封装/先进封装」）
+  - 封装
+  - 先进封装
+  - 制程
+  - 光刻
+  - 晶圆代工
+  - 良率
+  # 存储器品类（媒体报道常用英文型号名，不写「存储芯片」）
+  - NAND
+  - DRAM
+  - 存储器
+  - HBM
+  # 元器件与组装
+  - 被动元件
+  - 连接器
+  - 面板
+  - EMS
+  - 代工
+
+exclude_keywords:
+  - 娱乐
+  - 明星
+  - 综艺
+  - 体育
+  - 彩票
+  # 电子客户不关心纺织/五金类噪音
+  - 纺织
+  - 棉纱
+
+competitors:
+  - name: 立讯精密
+    url: ""
+    note: "消费电子 EMS 龙头"
+  - name: 歌尔股份
+    url: ""
+    note: "声学与智能硬件代工"
+  - name: 环旭电子
+    url: ""
+    note: "SiP 模组与 EMS"
+
+regions:
+  - 中国
+  - 美国
+  - 日韩
+  - 东南亚
+
+language: zh
+score_threshold: 3
+
+source_overrides:
+  smm-metal: false
+  mysteel: false
+  # 电子制造需要科技媒体
+  ithome: true
+  solidot: true
+  chinanews-it: true
+  cifnews-ccee: false
+
+source_whitelist:
+  - ithome
+  - solidot
+  - chinanews-it
+  - kr36
+  - chinanews-finance
+  - ndrc-news
+  - stats-gov-cn
+  - ftchinese

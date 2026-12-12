@@ -1,0 +1,300 @@
+# ============================================================
+# 数据源配置
+# ------------------------------------------------------------
+# kind: rss | html
+# enabled: 是否启用（客户配置可覆盖）
+# frequency_days: 抓取频率（天）；采集器每期会拉取近 8 天内容
+# category_hint: policy | market | competitor | raw_material | overseas_demand
+# 合规：全部为公开 RSS / 公开列表页，遵守 robots.txt，每域名间隔 >= 3 秒
+# ============================================================
+
+defaults:
+  min_domain_delay_sec: 3
+  user_agent: "IndustryWeeklyBot/0.1 (+https://github.com/cvcingcvc-code/industry-weekly; public-news-aggregator)"
+
+sources:
+  # ---------------- 政策 / 政府公告 ----------------
+  - id: ndrc-news
+    name: 国家发改委 · 新闻发布
+    kind: html
+    url: "https://www.ndrc.gov.cn/xwdt/xwfb/"
+    selector: "body"
+    category_hint: policy
+    region: CN
+    lang: zh
+    enabled: true
+    frequency_days: 1
+    max_items: 10
+    note: "产业政策、价格调整、重大项目；日期从 /202612/ 路径解析"
+
+  - id: mofcom-news
+    name: 商务部 · 新闻发布
+    kind: html
+    url: "https://www.mofcom.gov.cn/xwfb/"
+    selector: "body"
+    category_hint: policy
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 1
+    max_items: 10
+    note: "默认关闭：该站 robots.txt 对 User-Agent: * 为 Disallow: /，即禁止通用爬虫。按合规要求不抓取；需要时请人工浏览。"
+
+  - id: stats-gov-cn
+    name: 国家统计局 · 最新发布
+    kind: html
+    url: "http://www.stats.gov.cn/sj/zxfb/"
+    selector: "body"
+    category_hint: market
+    region: CN
+    lang: zh
+    enabled: true
+    frequency_days: 1
+    max_items: 10
+    note: "工业增加值、PPI、出口交货值等宏观数据"
+
+  - id: customs-stats
+    name: 海关总署 · 统计快讯
+    kind: html
+    url: "http://www.customs.gov.cn/customs/302249/302266/302267/index.html"
+    selector: "body"
+    category_hint: overseas_demand
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 1
+    max_items: 10
+    note: "默认关闭：官网对非浏览器 UA 返回 HTTP 412 反爬挑战，按合规要求不做绕过。需要时请人工在浏览器查看，或改用商务部/统计局数据替代。"
+
+  # ---------------- 行业媒体 / 财经 ----------------
+  - id: ftchinese
+    name: FT 中文网 · 每日新闻
+    kind: rss
+    url: "https://www.ftchinese.com/rss/news"
+    category_hint: market
+    region: CN
+    lang: zh
+    enabled: true
+    frequency_days: 1
+    max_items: 12
+
+  - id: kr36
+    name: 36氪
+    kind: rss
+    url: "https://www.36kr.com/feed"
+    category_hint: market
+    region: CN
+    lang: zh
+    enabled: true
+    frequency_days: 1
+    max_items: 15
+
+  - id: ithome
+    name: IT之家
+    kind: rss
+    url: "https://www.ithome.com/rss/"
+    category_hint: market
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 2
+    max_items: 10
+    note: "偏消费电子，制造业客户默认关闭"
+
+  - id: chinanews-finance
+    name: 中新网 · 财经
+    kind: rss
+    url: "https://www.chinanews.com.cn/rss/finance.xml"
+    category_hint: market
+    region: CN
+    lang: zh
+    enabled: true
+    frequency_days: 1
+    max_items: 12
+
+  - id: chinanews-it
+    name: 中新网 · IT
+    kind: rss
+    url: "https://www.chinanews.com.cn/rss/it.xml"
+    category_hint: market
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 2
+    max_items: 8
+
+  - id: solidot
+    name: Solidot · 科技
+    kind: rss
+    url: "https://www.solidot.org/index.rss"
+    category_hint: market
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 3
+    max_items: 8
+
+  # ---------------- 外贸 / 出口垂直 ----------------
+  - id: cifnews-ccee
+    name: 雨果网 · 跨境出口
+    kind: html
+    url: "https://www.cifnews.com/ccee"
+    selector: "body"
+    url_pattern: "/article/"
+    category_hint: overseas_demand
+    region: GLOBAL
+    lang: zh
+    enabled: true
+    frequency_days: 1
+    max_items: 12
+    assume_recent: true
+    note: "跨境出口电商垂直媒体；列表页无日期，按近期处理。用 url_pattern 精确匹配文章链接（.title 类只覆盖首屏 6 篇）"
+
+  # ---------------- 原材料价格 ----------------
+  - id: smm-metal
+    name: 上海有色网 SMM · 行情资讯
+    kind: html
+    url: "https://www.smm.cn/"
+    selector: "body"
+    # 只收真新闻。SMM 站内大量 /list/<id> 与 hq.smm.cn/<品种>/<id> 是数据看板页
+    # （「镀锌、氧化锌、压铸锌合金」看着像标题，实际是品种行情页），
+    # 无发布日期、无正文，混进报告会拉低 QA。真新闻只在 news.smm.cn/news/ 下。
+    url_pattern: "news.smm.cn/news/"
+    category_hint: raw_material
+    region: CN
+    lang: zh
+    enabled: true
+    frequency_days: 1
+    max_items: 10
+    assume_recent: true
+    note: "铜铝锌镍等有色金属资讯；仅收 news.smm.cn/news/ 真新闻，排除 hq.smm.cn 数据看板页"
+
+  - id: mysteel
+    name: 我的钢铁网 Mysteel
+    kind: html
+    url: "https://www.mysteel.com/"
+    selector: "body"
+    category_hint: raw_material
+    region: CN
+    lang: zh
+    enabled: true
+    frequency_days: 1
+    max_items: 8
+    note: "钢材及黑色系价格与库存"
+
+  # ---------------- 化工垂直（化工/原材料客户专用） ----------------
+  - id: chem-100ppi
+    name: 中国化工产品网 100ppi · 行情
+    kind: html
+    url: "https://www.100ppi.com/"
+    selector: "body"
+    category_hint: raw_material
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 1
+    max_items: 10
+    assume_recent: true
+    note: "已停用：该站首页返回 JS Cookie 校验页（设置 HW_CHECK cookie 后才放行），属反爬机制。按合规要求不做绕过；改用 chemall / oilchem 两个可直接访问的源。"
+
+  - id: chem-chemall
+    name: 中国化工网 ChemAll · 资讯
+    kind: html
+    url: "https://www.chemall.com.cn/"
+    selector: "body"
+    url_pattern: "/news/show-"
+    category_hint: raw_material
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 1
+    max_items: 10
+    assume_recent: true
+    note: "石油和化工行业门户；robots.txt 仅禁接口与后台路径。用 url_pattern 只保留 /news/show- 文章链接"
+
+  - id: chem-oilchem
+    name: 隆众资讯 OilChem · 化工
+    kind: html
+    url: "https://www.oilchem.net/"
+    selector: "body"
+    url_pattern: "oilchem.net/26-"
+    category_hint: raw_material
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 1
+    max_items: 10
+    assume_recent: true
+    note: "大宗商品（磷酸/橡胶/液碱/苯酐等）资讯；robots.txt 对 * 仅禁带查询参数与 js/css。链接形如 /26-1211-11-xxx，可解析出精确日期"
+
+  - id: bbc-business
+    name: BBC Business
+    kind: rss
+    url: "https://feeds.bbci.co.uk/news/business/rss.xml"
+    category_hint: overseas_demand
+    region: GLOBAL
+    lang: en
+    enabled: false
+    frequency_days: 1
+    max_items: 10
+    note: "默认关闭：实测多为英国本地商业新闻（NHS/铁路/签证），与中国外贸制造客户匹配度低。做欧洲市场客户时可开启"
+
+  # ---------------- 文旅垂直（文旅客户专用） ----------------
+  - id: tourism-pinchain
+    name: 品橙旅游 Pinchain
+    kind: html
+    url: "https://www.pinchain.com/"
+    selector: "body"
+    url_pattern: "/article/"
+    category_hint: market
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 1
+    max_items: 10
+    assume_recent: true
+    note: "文旅产业垂直媒体（景区/酒店/OTA/旅游资产）；WordPress 站点，robots 仅禁后台。链接形如 /article/35xxxx"
+
+  - id: tourism-traveldaily
+    name: 环球旅讯 TravelDaily
+    kind: html
+    url: "https://www.traveldaily.cn/"
+    selector: "body"
+    url_pattern: "/article/"
+    category_hint: market
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 1
+    max_items: 10
+    assume_recent: true
+    note: "旅游与酒店业垂直媒体；该站无有效 robots.txt（返回 404 页面），按惯例视为允许抓取公开列表页"
+
+  - id: logistics-shipsh
+    name: 航运界 Ship.sh
+    kind: html
+    url: "https://www.ship.sh/"
+    selector: "body"
+    url_pattern: "/articles/"
+    category_hint: market
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 1
+    max_items: 10
+    assume_recent: true
+    note: "航运/集运/港口垂直媒体；列表页用相对日期（「1天前」「2026年11月30日」混排），无 robots.txt（404）"
+
+  # ---------------- 竞品官网（示例，客户配置里补充自家竞品） ----------------
+  - id: competitor-sample
+    name: 竞品示例 · 官网新闻
+    kind: html
+    url: "https://example.com/news"
+    selector: "body"
+    category_hint: competitor
+    region: CN
+    lang: zh
+    enabled: false
+    frequency_days: 1
+    max_items: 5
+    note: "占位示例：把 url 换成真实竞品官网的新闻/新品页面，并在客户配置 competitors 里写同名"

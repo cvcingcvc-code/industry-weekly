@@ -1,0 +1,112 @@
+# ============================================================
+# 演示客户：物流与国际贸易（虚构）
+# 行业：国际物流 / 货代
+# ============================================================
+
+name: 上海顺捷国际物流（虚构演示）
+industry: 国际物流 / 货运代理
+report_title: 顺捷物流 · 国际物流周度情报
+
+summary: >
+  上海的国际货运代理公司，主营海运整箱与拼箱、空运包板，服务制造业出口客户，
+  核心航线为中美、中欧、东南亚。
+  痛点：运价剧烈波动、舱位紧张、港口拥堵、红海绕行、汇率、
+  客户订单季节性波动、船公司涨价函。
+
+keywords:
+  # 运输方式
+  - 海运
+  - 空运
+  - 货代
+  - 货运代理
+  - 整箱
+  - 拼箱
+  - 集装箱
+  - 舱位
+  - 订舱
+  - 班轮
+  - 航线
+  # 价格与成本
+  - 运价
+  - 海运费
+  - 运费指数
+  - SCFI
+  - BDI
+  - 涨价函
+  - 附加费
+  - 燃油附加费
+  # 节点与事件
+  - 港口
+  - 拥堵
+  - 罢工
+  - 红海
+  - 苏伊士
+  - 巴拿马运河
+  - 绕行
+  - 清关
+  - 通关
+  - 保税
+  # 贸易
+  - 出口
+  - 进口
+  - 外贸
+  - 关税
+  - 跨境电商
+  - 海外仓
+
+industry_anchors:
+  - 海运
+  - 空运
+  - 货代
+  - 集装箱
+  - 运价
+  - 航线
+  - 港口
+  - 舱位
+  - 海运费
+  - 国际物流
+
+exclude_keywords:
+  - 娱乐
+  - 明星
+  - 综艺
+  - 体育
+  - 彩票
+
+competitors:
+  - name: 中国外运
+    url: ""
+    note: "综合物流龙头"
+  - name: 华贸物流
+    url: ""
+    note: "国际货代"
+  - name: 嘉友国际
+    url: ""
+    note: "跨境多式联运"
+
+regions:
+  - 中国
+  - 美国
+  - 欧盟
+  - 东南亚
+
+language: zh
+score_threshold: 3
+
+source_overrides:
+  smm-metal: false
+  mysteel: false
+  cifnews-ccee: true
+  logistics-shipsh: true
+
+source_whitelist:
+  - logistics-shipsh
+  - cifnews-ccee
+  - chinanews-finance
+  - ftchinese
+  - ndrc-news
+  - stats-gov-cn
+  - kr36
+
+# 接受宏观外贸数据（海关/统计局/CPI/PPI）：货代需求直接与外贸进出口量挂钩
+accept_generic_macro: true
