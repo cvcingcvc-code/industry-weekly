@@ -1,0 +1,57 @@
+# {{ client.name }}这周发生了什么？{{ bundle.week_label }}行业速览
+
+> 只写给同行看的版本：不堆术语，只说这周真实发生的事，和它跟你的生意有什么关系。
+
+---
+
+## 一句话总结
+
+{% if core_items %}{{ core_items[0].title }}{% if core_items|length > 1 %}，以及另外 {{ core_items|length - 1 }} 条值得留意的动向{% endif %}。{% else %}本周没有值得单独说的新动向，属平静一周。{% endif %}
+
+---
+
+## 本周值得看的 {{ total }} 条
+
+{% for item in bundle.items %}
+**{{ loop.index }}. {{ item.title }}**
+
+{{ item.summary }}
+
+为什么值得看：{{ item.impact_inference }}
+
+原文：{{ item.url }}{% if item.date_status != 'exact' %}
+
+（注意：这条日期{% if item.date_status == 'assumed' %}是推定的{% else %}未知{% endif %}，点原文确认时间）{% endif %}
+
+{% endfor %}
+---
+
+## 我的判断
+
+{% if bundle.trends %}
+{% for trend in bundle.trends %}
+{{ loop.index }}. {{ trend.text }}
+{% endfor %}
+{% else %}
+本周信息量不足以形成判断，等下周数据再看。
+{% endif %}
+
+---
+
+## 风险提前说
+
+{% if bundle.risks %}
+{% for s in bundle.risks %}
+- {% if s.severity == 'high' %}🔴{% elif s.severity == 'low' %}🟢{% else %}🟡{% endif %} {{ s.text }}
+{% endfor %}
+{% else %}
+本周没看到需要特别提醒的风险。
+{% endif %}
+
+---
+
+以上内容全部来自公开渠道，只做摘要，完整信息请点原文链接。
+{% if mode_is_rule %}本期为规则模式生成（未接入大模型），数字与结论请以原文为准。{% endif %}
+每周一封，需要定制版（指定竞品 + 指定关键词 + 每日监测）可以回复「定制」。
+
+#外贸 #制造业 #行业观察 #供应链 #{{ client.industry }}

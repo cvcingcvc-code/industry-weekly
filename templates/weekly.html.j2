@@ -1,0 +1,269 @@
+{% macro section_title(text, note="") %}
+<div style="font-size:16px;font-weight:700;color:#111827;padding-bottom:10px;border-bottom:2px solid {{ branding.primary_color }};margin-bottom:16px;">
+  {{ text }}{% if note %}<span style="font-weight:400;color:#9ca3af;font-size:13px;margin-left:8px;">{{ note }}</span>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro item_block(item, show_impact=True) %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;border-collapse:collapse;">
+  <tr>
+    <td style="padding:0 0 6px 0;font-size:16px;line-height:1.5;font-weight:600;color:#111827;">
+      <a href="{{ item.url }}" style="color:#111827;text-decoration:none;">{{ item.title }}</a>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 8px 0;font-size:12px;line-height:1.6;color:#6b7280;">
+      {{ item.source_name }} · {{ item.published_str }} ·
+      <span style="display:inline-block;padding:1px 7px;border-radius:9px;background:#eef2ff;color:{{ branding.primary_color }};">相关度 {{ item.score }}/5</span>
+      {% if item.date_status != 'exact' %}<span style="display:inline-block;padding:1px 7px;border-radius:9px;background:#fef3c7;color:#92400e;">日期{% if item.date_status == 'assumed' %}推定{% else %}未知{% endif %}</span>{% endif %}
+      {% if item.needs_review %}<span style="display:inline-block;padding:1px 7px;border-radius:9px;background:#fee2e2;color:#991b1b;">待复核</span>{% endif %}
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0 0 10px 0;font-size:14px;line-height:1.7;color:#374151;">{{ item.summary }}</td>
+  </tr>
+  {% if show_impact and item.impact_observed %}
+  <tr>
+    <td style="padding:12px 14px;background:#f9fafb;border-radius:6px;font-size:13px;line-height:1.75;color:#374151;">
+      <div style="margin-bottom:5px;"><span style="display:inline-block;width:34px;color:#6b7280;font-weight:600;">事实</span>{{ item.impact_observed }}</div>
+      <div style="margin-bottom:5px;"><span style="display:inline-block;width:34px;color:#b45309;font-weight:600;">推测</span>{{ item.impact_inference }}</div>
+      <div><span style="display:inline-block;width:34px;color:{{ branding.accent_color }};font-weight:600;">建议</span>{{ item.impact_action }}</div>
+    </td>
+  </tr>
+  {% endif %}
+  <tr>
+    <td style="padding:8px 0 0 0;font-size:12px;line-height:1.6;">
+      <a href="{{ item.url }}" style="color:{{ branding.primary_color }};text-decoration:none;">阅读原文 →</a>
+      {% if item.date_note %}<span style="color:#b45309;margin-left:10px;">{{ item.date_note }}</span>{% endif %}
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{% macro signal_list(signals, empty_text, color) %}
+{% if signals %}
+<ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:#374151;">
+  {% for s in signals %}
+  <li style="margin-bottom:8px;">
+    {{ s.text }}
+    <span style="color:#9ca3af;font-size:12px;">［{{ s.assertion|assert_label }}］{{ s.basis }}</span>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p style="margin:0;font-size:14px;line-height:1.8;color:#9ca3af;">{{ empty_text }}</p>
+{% endif %}
+{% endmacro %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ client.name }} 行业周报 {{ bundle.week_label }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:24px 12px;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:680px;background:#ffffff;border-radius:10px;overflow:hidden;font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;">
+
+  <!-- 品牌页眉 -->
+  <tr>
+    <td style="background:{{ branding.primary_color }};padding:26px 28px;">
+      {% if branding_logo %}
+      <img src="{{ branding_logo }}" alt="{{ branding.company_name }}" height="34" style="height:34px;display:block;margin-bottom:10px;">
+      {% else %}
+      <div style="font-size:18px;font-weight:700;color:#ffffff;margin-bottom:10px;letter-spacing:.5px;">{{ branding.company_name }}</div>
+      {% endif %}
+      <div style="font-size:20px;font-weight:700;color:#ffffff;line-height:1.4;">{{ client.display_title }}</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.85);margin-top:6px;">{{ bundle.week_label }}　{{ bundle.period_start.strftime('%Y-%m-%d') }} 至 {{ bundle.period_end.strftime('%Y-%m-%d') }}</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:4px;">{{ mode_label }}</div>
+    </td>
+  </tr>
+
+  <!-- 概览 -->
+  <tr>
+    <td style="padding:22px 28px 0 28px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+        <tr>
+          <td width="33%" style="padding:12px;background:#f9fafb;border-radius:8px;text-align:center;">
+            <div style="font-size:22px;font-weight:700;color:{{ branding.primary_color }};">{{ total }}</div>
+            <div style="font-size:12px;color:#6b7280;margin-top:2px;">本期条目</div>
+          </td>
+          <td width="12"></td>
+          <td width="33%" style="padding:12px;background:#f9fafb;border-radius:8px;text-align:center;">
+            <div style="font-size:22px;font-weight:700;color:{{ branding.primary_color }};">{{ sections|length }}</div>
+            <div style="font-size:12px;color:#6b7280;margin-top:2px;">覆盖板块</div>
+          </td>
+          <td width="12"></td>
+          <td width="33%" style="padding:12px;background:#f9fafb;border-radius:8px;text-align:center;">
+            <div style="font-size:22px;font-weight:700;color:{{ branding.primary_color }};">{{ review_items|length }}</div>
+            <div style="font-size:12px;color:#6b7280;margin-top:2px;">待复核</div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  {% if mode_is_rule %}
+  <tr>
+    <td style="padding:16px 28px 0 28px;">
+      <div style="padding:10px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;font-size:12px;line-height:1.7;color:#1e40af;">
+        本期为<strong>规则模式</strong>：未接入大模型，摘要与判断由关键词匹配与原文句提取生成，所有数字均可在原文核对。
+      </div>
+    </td>
+  </tr>
+  {% endif %}
+
+  <!-- 一、核心动态 -->
+  <tr>
+    <td style="padding:26px 28px 0 28px;">
+      {{ section_title("一、本周行业核心动态") }}
+      {% if core_items %}
+        {% for item in core_items %}{{ item_block(item, show_impact=False) }}{% endfor %}
+      {% else %}
+      <p style="margin:0;font-size:14px;color:#9ca3af;">本期无达到阈值的条目，请检查数据源开关与关键词配置。</p>
+      {% endif %}
+    </td>
+  </tr>
+
+  <!-- 二、原材料 -->
+  <tr>
+    <td style="padding:26px 28px 0 28px;">
+      {{ section_title("二、原材料及成本变化") }}
+      {% if raw_material_items %}
+        {% for item in raw_material_items %}{{ item_block(item, show_impact=False) }}{% endfor %}
+      {% elif bundle.has_category('raw_material') %}
+      <p style="margin:0;font-size:14px;color:#9ca3af;">本期原材料类信息已在上方「核心动态」中列示，此处不重复。</p>
+      {% else %}
+      <p style="margin:0;font-size:14px;color:#9ca3af;">本期未采集到原材料价格类信息。</p>
+      {% endif %}
+    </td>
+  </tr>
+
+  <!-- 三、政策与市场 -->
+  <tr>
+    <td style="padding:26px 28px 0 28px;">
+      {{ section_title("三、政策与市场变化") }}
+      {% if policy_market_items %}
+        {% for item in policy_market_items %}{{ item_block(item, show_impact=False) }}{% endfor %}
+      {% elif bundle.has_category('policy', 'market') %}
+      <p style="margin:0;font-size:14px;color:#9ca3af;">本期政策与市场类信息已在上方「核心动态」中列示，此处不重复。</p>
+      {% else %}
+      <p style="margin:0;font-size:14px;color:#9ca3af;">本期无政策或市场面的显著变化。</p>
+      {% endif %}
+    </td>
+  </tr>
+
+  <!-- 四、商业机会 -->
+  <tr>
+    <td style="padding:26px 28px 0 28px;">
+      {{ section_title("四、潜在商业机会") }}
+      {{ signal_list(bundle.opportunities, "本期未从现有条目中归纳出可操作的商业机会。", "#0f766e") }}
+    </td>
+  </tr>
+
+  <!-- 五、风险预警 -->
+  <tr>
+    <td style="padding:26px 28px 0 28px;">
+      {{ section_title("五、风险预警") }}
+      {{ signal_list(bundle.risks, "本期未识别到需要预警的显著风险。", "#b91c1c") }}
+    </td>
+  </tr>
+
+  <!-- 六、客户影响 -->
+  <tr>
+    <td style="padding:26px 28px 0 28px;">
+      {{ section_title("六、对客户业务的具体影响", "事实 / 推测 / 建议 分列") }}
+      {% if core_items %}
+        {% for item in core_items %}{{ item_block(item, show_impact=True) }}{% endfor %}
+      {% else %}
+      <p style="margin:0;font-size:14px;color:#9ca3af;">本期无可用条目。</p>
+      {% endif %}
+    </td>
+  </tr>
+
+  <!-- 七、下周关注 -->
+  <tr>
+    <td style="padding:26px 28px 0 28px;">
+      {{ section_title("七、下周值得关注的事项") }}
+      {{ signal_list(bundle.watch_next, "继续观察本周已出现信号的政策与竞品动作。", "#1d4ed8") }}
+    </td>
+  </tr>
+
+  <!-- 八、趋势 -->
+  <tr>
+    <td style="padding:26px 28px 0 28px;">
+      {{ section_title("八、整体趋势判断") }}
+      {% if bundle.trends %}
+      <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:#374151;">
+        {% for trend in bundle.trends %}
+        <li style="margin-bottom:6px;">{{ trend.text }}{% if trend.basis %}<span style="color:#9ca3af;font-size:12px;">（依据：{{ trend.basis }}）</span>{% endif %}</li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p style="margin:0;font-size:14px;color:#9ca3af;">本期条目不足以归纳趋势。</p>
+      {% endif %}
+    </td>
+  </tr>
+
+  <!-- 九、来源与核验 -->
+  <tr>
+    <td style="padding:26px 28px 0 28px;">
+      {{ section_title("九、信息来源与核验状态") }}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:12px;color:#4b5563;">
+        <tr style="background:#f9fafb;">
+          <td style="padding:8px 6px;font-weight:600;">标题</td>
+          <td style="padding:8px 6px;font-weight:600;width:90px;">来源</td>
+          <td style="padding:8px 6px;font-weight:600;width:78px;">日期</td>
+          <td style="padding:8px 6px;font-weight:600;width:48px;">核验</td>
+        </tr>
+        {% for item in bundle.items %}
+        <tr style="border-bottom:1px solid #f3f4f6;">
+          <td style="padding:8px 6px;line-height:1.6;"><a href="{{ item.url }}" style="color:{{ branding.primary_color }};text-decoration:none;">{{ item.title|truncate(40, True, '…') }}</a></td>
+          <td style="padding:8px 6px;line-height:1.6;">{{ item.source_name }}</td>
+          <td style="padding:8px 6px;line-height:1.6;">{{ item.published_str }}</td>
+          <td style="padding:8px 6px;line-height:1.6;">{% if item.needs_review %}待复核{% else %}通过{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% if untrusted_date_items %}
+      <div style="margin-top:12px;padding:10px 14px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:12px;line-height:1.7;color:#92400e;">
+        <strong>日期提醒</strong>：{{ untrusted_date_items|length }} 条无法确认精确发布日期，不应作为「本周新闻」引用，请点开原文核对页面时间。
+      </div>
+      {% endif %}
+    </td>
+  </tr>
+
+  {% if review_items %}
+  <tr>
+    <td style="padding:24px 28px 0 28px;">
+      <div style="padding:14px 16px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:13px;line-height:1.7;color:#92400e;">
+        <strong>待人工复核 {{ review_items|length }} 条</strong>：涉及数字出处或置信度不足，详见同目录 qa.md，请核对后再对外使用。
+      </div>
+    </td>
+  </tr>
+  {% endif %}
+
+  <!-- 页脚 -->
+  <tr>
+    <td style="padding:26px 28px 28px 28px;">
+      <div style="border-top:1px solid #e5e7eb;padding-top:16px;font-size:12px;line-height:1.9;color:#9ca3af;">
+        <div style="font-weight:600;color:#6b7280;margin-bottom:6px;">{{ branding.company_name }}{% if branding.tagline %} · {{ branding.tagline }}{% endif %}</div>
+        {% if branding.website %}<div>官网：<a href="{{ branding.website }}" style="color:{{ branding.primary_color }};text-decoration:none;">{{ branding.website }}</a></div>{% endif %}
+        {% if branding.contact_email %}<div>联系：{{ branding.contact_email }}{% if branding.contact_phone %}　{{ branding.contact_phone }}{% endif %}</div>{% endif %}
+        <div style="margin-top:8px;color:#b0b7c3;">{{ branding.footer_note }}</div>
+        <div style="margin-top:6px;color:#b0b7c3;">{{ disclaimer }}</div>
+        {% if branding.unsubscribe_url %}
+        <div style="margin-top:10px;"><a href="{{ branding.unsubscribe_url }}" style="color:#9ca3af;">不想再收到？点此退订</a></div>
+        {% else %}
+        <div style="margin-top:10px;">不想再收到？直接回复本邮件「退订」即可。</div>
+        {% endif %}
+      </div>
+    </td>
+  </tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

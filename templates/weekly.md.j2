@@ -1,0 +1,114 @@
+# {{ client.display_title }}
+
+**报告周期**：{{ bundle.period_start.strftime('%Y-%m-%d') }} 至 {{ bundle.period_end.strftime('%Y-%m-%d') }}（{{ bundle.week_label }}）
+**客户**：{{ client.name }}{% if client.industry %}（{{ client.industry }}）{% endif %}
+**生成时间**：{{ generated_at_str }}
+**分析模式**：{{ mode_label }}
+**条目数**：{{ total }} 条（已去重、已按相关度过滤）
+
+> {{ disclaimer }}
+{% if mode_is_rule %}
+> **关于分析深度**：本期未接入大模型，以下摘要与判断由「关键词匹配 + 原文句提取 + 规则归纳」生成，
+> 属于**规则模式**，不是大模型深度分析。所有数字均可在原文中核对。
+{% endif %}
+
+---
+
+## 一、本周行业核心动态
+
+{% if core_items %}{% for item in core_items %}**{{ loop.index }}. {{ item.title }}**
+
+- 来源：{{ item.source_name }} · {{ item.published_str }}｜相关度 {{ item.score }}/5
+- 摘要：{{ item.summary }}
+- 原文：<{{ item.url }}>
+{% if item.date_note %}
+- 日期说明：{{ item.date_note }}
+{% endif %}
+{% endfor %}{% else %}本期无达到阈值的条目。
+
+**为什么是空的**：本期共采集 {{ bundle.stats.get('collected_total', 0) }} 条原始内容、去重后 {{ bundle.stats.get('deduped_total', 0) }} 条，
+但均未达到相关度阈值（{{ client.score_threshold }} 分）被剔除 {{ bundle.stats.get('dropped_low_score', 0) }} 条。
+这说明当前为本客户配置的数据源中，本周没有与其行业直接相关的内容。
+
+**这不是系统故障**，而是数据源覆盖不足。建议：
+1. 在本客户 `source_whitelist` 中补充行业垂直源（见 `docs/ADD_SOURCE.md`）；
+2. 检查 `industry_anchors` 是否覆盖了本行业的专业术语；
+3. 若确属行业淡季，可接受本期为空，但不应下调 `score_threshold` 来「凑数」——
+   那会把跨行业噪音放进报告，比空报告危害更大。
+{% endif %}
+## 二、原材料及成本变化
+
+{% if raw_material_items %}{% for item in raw_material_items %}**{{ loop.index }}. {{ item.title }}**
+
+- 来源：{{ item.source_name }} · {{ item.published_str }}｜相关度 {{ item.score }}/5
+- 事实：{{ item.summary }}
+- 原文：<{{ item.url }}>
+{% endfor %}{% elif bundle.has_category('raw_material') %}本期原材料类信息已在上方「核心动态」中列示，此处不重复。
+{% else %}本期未采集到原材料价格类信息。建议关注上海有色网、我的钢铁网等垂直源的开关状态。
+{% endif %}
+## 三、政策与市场变化
+
+{% if policy_market_items %}{% for item in policy_market_items %}**{{ loop.index }}. {{ item.title }}**
+
+- 来源：{{ item.source_name }} · {{ item.published_str }}｜分类 {{ item.category|cat_label }}
+- 摘要：{{ item.summary }}
+- 原文：<{{ item.url }}>
+{% endfor %}{% elif bundle.has_category('policy', 'market') %}本期政策与市场类信息已在上方「核心动态」中列示，此处不重复。
+{% else %}本期无政策或市场面的显著变化。
+{% endif %}
+## 四、潜在商业机会
+
+{% if bundle.opportunities %}{% for s in bundle.opportunities %}{{ loop.index }}. {{ s.text }}
+
+   - 属性：{{ s.assertion|assert_label }}｜{{ s.basis }}
+{% endfor %}{% else %}本期未从现有条目中归纳出可操作的商业机会。
+{% endif %}
+
+## 五、风险预警
+
+{% if bundle.risks %}{% for s in bundle.risks %}{{ loop.index }}. {% if s.severity == 'high' %}🔴 高{% elif s.severity == 'low' %}🟢 低{% else %}🟡 中{% endif %}｜{{ s.text }}
+
+   - 属性：{{ s.assertion|assert_label }}｜{{ s.basis }}
+{% endfor %}{% else %}本期未识别到需要预警的显著风险。
+{% endif %}
+
+## 六、对客户业务的具体影响
+
+{% if core_items %}{% for item in core_items %}**{{ loop.index }}. {{ item.title }}**
+
+- **事实**：{{ item.impact_observed }}
+- **推测**：{{ item.impact_inference }}
+- **建议**：{{ item.impact_action }}
+{% endfor %}{% else %}本期无可用条目，无法给出具体影响分析。
+{% endif %}
+## 七、下周值得关注的事项
+
+{% if bundle.watch_next %}{% for s in bundle.watch_next %}{{ loop.index }}. {{ s.text }}（{{ s.basis }}）
+{% endfor %}{% else %}1. 继续观察本周已出现信号的政策与竞品动作。
+{% endif %}
+
+## 八、整体趋势判断
+
+{% if bundle.trends %}{% for trend in bundle.trends %}{{ loop.index }}. {{ trend.text }}{% if trend.basis %}（依据：{{ trend.basis }}）{% endif %}
+{% endfor %}{% else %}本期条目不足以归纳趋势。
+{% endif %}
+
+---
+
+## 九、原始信息来源与核验状态
+
+| # | 标题 | 来源 | 发布日期 | 日期可信度 | 相关度 | 核验 |
+| --- | --- | --- | --- | --- | --- | --- |
+{% for item in bundle.items %}| {{ loop.index }} | [{{ item.title|truncate(46, True, '…') }}]({{ item.url }}) | {{ item.source_name }} | {{ item.published_str }} | {% if item.date_status == 'exact' %}精确{% elif item.date_status == 'assumed' %}推定{% else %}未知{% endif %} | {{ item.score }}/5 | {% if item.needs_review %}待复核{% else %}通过{% endif %} |
+{% endfor %}
+{% if untrusted_date_items %}
+> **日期提醒**：以上 {{ untrusted_date_items|length }} 条无法确认精确发布日期，
+> 不应作为「本周新闻」引用，请点开原文核对页面时间后再使用。
+{% endif %}
+
+---
+
+**{{ branding.company_name }}**{% if branding.tagline %} · {{ branding.tagline }}{% endif %}
+{% if branding.website %}官网：{{ branding.website }}　{% endif %}{% if branding.contact_email %}联系：{{ branding.contact_email }}{% endif %}
+
+*本报告仅提供摘要与原文链接，不替代原文阅读。事实、推测、建议已分别标注；内容来自公开渠道，如不希望接收请回复退订。*
