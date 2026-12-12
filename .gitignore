@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------
+# 行业舆情与竞品周报自动生成系统 — .gitignore
+# 原则：凡是"跑一次就会变"的产物、密钥、缓存、虚拟环境，一律不进仓库
+# ---------------------------------------------------------------
+
+# 密钥与本地配置（绝对禁止入库）
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.*
+secrets.*
+
+# 报告产物（含真实客户内容，按需脱敏后放 examples/）
+reports/
+!examples/
+*.eml
+
+# 运行日志与临时文件
+logs/
+*.log
+!docs/*.log
+run-*.txt
+
+# 审计快照（含本机路径信息）
+.audit/
+*.audit.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.venv-*/
+
+# 测试与类型检查缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# 浏览器内核与下载缓存（体积巨大，且与机器绑定）
+ms-playwright/
+.cache/
+playwright-report/
+
+# 品牌素材：config.env 是占位模板（需入库），客户真实 Logo 不入库
+branding/*.png
+branding/*.jpg
+branding/*.jpeg
+branding/*.svg
+!branding/logo-placeholder.svg
+branding/logo-*.*
+!branding/logo-placeholder.svg
+
+# 编辑器 / 操作系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# PowerShell / Shell 临时产物
+*.ps1.bak
+*.tmp

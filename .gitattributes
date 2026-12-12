@@ -1,0 +1,18 @@
+# 统一行尾，避免跨平台协作时脚本失效
+#
+# .ps1 用 CRLF（Windows PowerShell 习惯），并且必须保留 UTF-8 BOM，
+# 否则 PowerShell 5.1 会按 GBK 解码中文导致乱码与语法错误。
+# .sh 必须 LF，用 CRLF 在 Linux/macOS 上会报 "$'\r': command not found"。
+
+* text=auto eol=lf
+
+*.ps1 text eol=crlf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制/资源不参与行尾转换
+*.png binary
+*.jpg binary
+*.pdf binary
+*.svg text
