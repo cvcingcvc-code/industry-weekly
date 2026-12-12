@@ -91,11 +91,11 @@
     "rate": 0.8
   },
   "files": {
-    "markdown": "E:\\dev\\industry-weekly\\reports\\2026-12-06\\demo-chemical\\weekly-demo-chemical-20261206.md",
-    "html": "E:\\dev\\industry-weekly\\reports\\2026-12-06\\demo-chemical\\weekly-demo-chemical-20261206.html",
-    "pdf": "E:\\dev\\industry-weekly\\reports\\2026-12-06\\demo-chemical\\weekly-demo-chemical-20261206.pdf",
+    "markdown": "weekly-demo-chemical-20261206.md",
+    "html": "weekly-demo-chemical-20261206.html",
+    "pdf": "weekly-demo-chemical-20261206.pdf",
     "pdf_error": "",
-    "social": "E:\\dev\\industry-weekly\\reports\\2026-12-06\\demo-chemical\\weekly-demo-chemical-20261206-social.md"
+    "social": "weekly-demo-chemical-20261206-social.md"
   },
   "score_notes": [
     "未配置 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL，使用规则模式"

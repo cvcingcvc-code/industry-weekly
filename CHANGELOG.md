@@ -76,7 +76,7 @@
 
 #### 工程
 
-- 179 项自动化测试
+- 193 项自动化测试
 - `ruff check` / `ruff format` 全绿
 - GitHub Actions CI：lint + 多版本 Python 测试 + 配置解析校验
 - `audit_c_drive.ps1`：C 盘增长基线与归因审计
@@ -101,6 +101,7 @@
 - **路径解析多剥一层**：`run.ps1` / `install.ps1` 三处修正（`E:\` → `E:\dev`）
 - **C 盘累积 2.8GB 缓存**：清理 pip/npm 缓存，`.env` 固化 `PIP_CACHE_DIR` / `NPM_CONFIG_CACHE` / `TMP` / `TEMP` / `PLAYWRIGHT_BROWSERS_PATH`
 - **lint 误报 RUF100**：移除未启用规则的 `noqa`
+- **样例泄露本机绝对路径**：`examples/*/run.json` 的 `files` 字段保留了 `E:\dev\industry-weekly\reports\...`，随仓库公开。改为只保留文件名，并增加 `test_examples_sanitized.py`（14 项）拦住同类泄露——这类问题不会让功能测试变红，只能靠断言
 
 ### 已知限制
 

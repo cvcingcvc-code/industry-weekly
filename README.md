@@ -2,7 +2,7 @@
 
 > 面向 B2B 中小企业的「行业情报自动化」工具：每周自动采集公开信息、按行业过滤打分、生成结构化周报（Markdown / HTML / 社交版 / PDF）、并对内容做抽样核实。
 
-**当前版本**：`0.1.0`　**状态**：可运行原型，已通过 179 项自动化测试
+**当前版本**：`0.1.0`　**状态**：可运行原型，已通过 193 项自动化测试
 
 ---
 
@@ -188,7 +188,7 @@ industry-weekly/
 │   ├── sources.yaml              # 20 个数据源定义
 │   └── clients/*.yaml            # 9 个行业客户配置
 ├── branding/config.env           # 品牌色、公司名、联系方式（占位模板）
-├── tests/                        # 179 项自动化测试
+├── tests/                        # 193 项自动化测试
 ├── docs/                         # 架构、部署、配置、数据源、RSI 日志
 ├── examples/                     # 脱敏样例产物
 └── reports/                      # 运行产物（不入库，见 .gitignore）
@@ -368,7 +368,7 @@ ruff check src tests
 ruff format --check src tests
 ```
 
-**当前状态**：179 项测试全部通过，`ruff check` 无告警。
+**当前状态**：193 项测试全部通过，`ruff check` 无告警。
 
 测试覆盖的关键行为（重点不是覆盖率数字，而是"这些行为不能被偷偷改坏"）：
 
@@ -379,7 +379,8 @@ ruff format --check src tests
 | `test_scorer.py` | 25 | 打分、行业锚点、泛词黑名单、三段式断言 |
 | `test_qa.py` | 17 | 数字一致性、重合度、模板页判定 |
 | `test_renderer.py` | 20 | 9 段顺序、事实/推测/建议分列、跨段去重 |
-| `test_industry_anchor.py` | 13 | 跨行业污染拦截、标题锚点打分、宏观数据范围 |
+| `test_industry_anchor.py` | 16 | 跨行业污染拦截、标题锚点打分、宏观数据范围 |
+| `test_examples_sanitized.py` | 14 | 样例不得含本机绝对路径 / venv 位置（回归：files 字段泄露 `E:\dev\...`） |
 | `test_dedup.py` | 12 | 相似标题合并、保留最长摘要 |
 | `test_mailer.py` | 11 | 邮件草稿、List-Unsubscribe、双开关拦截 |
 | `test_cost.py` | 10 | CSV 幂等 upsert、字段完整性 |
